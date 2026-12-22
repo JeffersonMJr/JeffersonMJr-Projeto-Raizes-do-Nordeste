@@ -1,0 +1,23 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Liberation Sans
+skinparam rectangle {
+  BackgroundColor #FFF8EF
+  BorderColor #8A4B14
+}
+rectangle "Canais: App, Web, Totem, Balcão, Pickup" as Canais
+rectangle "**API** (app/api)\nrotas, contratos, autenticação, perfis, erro padrão, OpenAPI" as API
+rectangle "**Application** (app/application)\ncasos de uso: pedidos, pagamentos, estoque, usuários, catálogo, relatórios" as APP
+rectangle "**Domain** (app/domain)\nregras de pedido, unidade e fidelidade, erros de negócio, contrato do gateway" as DOM
+rectangle "**Infrastructure** (app/infrastructure)\nmodelos e consultas, segurança, auditoria, gateway mock" as INF
+database "Banco relacional" as DB
+rectangle "Provedor de pagamento\n(simulado)" as GW
+Canais --> API : HTTP + JSON
+API --> APP
+APP --> DOM
+APP --> INF
+INF --> DOM : implementa o contrato
+INF --> DB
+INF --> GW
+@enduml

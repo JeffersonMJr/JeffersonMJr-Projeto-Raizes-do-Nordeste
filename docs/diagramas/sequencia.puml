@@ -1,0 +1,49 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Liberation Sans
+skinparam ParticipantBackgroundColor #FFF8EF
+skinparam ParticipantBorderColor #8A4B14
+skinparam SequenceGroupBodyBackgroundColor #FFFFFF
+actor Cliente as C
+participant "API\n(rotas)" as R
+participant "Aplicação\n(casos de uso)" as A
+participant "Domínio\n(regras)" as D
+database Banco as B
+participant "Gateway\n(mock)" as G
+actor Equipe as E
+
+C -> R : POST /pedidos (canalPedido, itens)
+R -> A : criar pedido
+A -> D : validar canal e calcular total
+A -> B : baixar estoque se houver saldo
+alt saldo insuficiente
+  A --> C : 409 ESTOQUE_INSUFICIENTE
+else saldo disponível
+  A -> B : gravar pedido e auditoria
+  A --> C : 201 AGUARDANDO_PAGAMENTO
+end
+C -> R : POST /pagamentos
+R -> A : pagar pedido
+A -> B : gravar tentativa PENDENTE
+A -> G : cobrar (até 3 tentativas)
+alt aprovado
+  G --> A : approved
+  A -> B : pagamento APROVADO, pedido PAGO
+  A --> C : 201, statusPedido PAGO
+else recusado
+  G --> A : declined
+  A -> B : pagamento RECUSADO, pedido PAGAMENTO_RECUSADO
+  A --> C : 201, statusPedido PAGAMENTO_RECUSADO
+else sem resposta
+  A -> B : pagamento FALHA, pedido inalterado
+  A --> C : 503 GATEWAY_INDISPONIVEL
+end
+loop EM_PREPARO, PRONTO, ENTREGUE
+  E -> R : PATCH /pedidos/{id}/status
+  R -> A : atualizar status
+  A -> D : validar perfil e transição
+  A -> B : gravar status, histórico e auditoria
+  A --> E : 200
+end
+A -> B : creditar pontos (na entrega, com consentimento)
+@enduml

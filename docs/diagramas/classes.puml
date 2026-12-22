@@ -1,0 +1,119 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Liberation Sans
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #FFF8EF
+  BorderColor #8A4B14
+}
+hide empty members
+class Usuario {
+  nome
+  email
+  senhaHash
+  perfil: Perfil
+}
+class Consentimento {
+  finalidade
+  concedido
+  versaoTermo
+}
+class ContaFidelidade {
+  saldo
+}
+class MovimentoPontos {
+  tipo
+  pontos
+}
+class Unidade {
+  nome
+  cidade
+  uf
+  formato: FormatoUnidade
+}
+class Produto {
+  nome
+  categoria
+  preco
+  exigeCozinhaCompleta
+}
+class ItemCardapio {
+  precoLocal
+  descricaoLocal
+  disponivel
+  vendaInicio
+  vendaFim
+  precoVigente()
+  aVenda(dia)
+}
+class Estoque {
+  quantidade
+  baixar(qtd)
+  repor(qtd)
+}
+class MovimentoEstoque {
+  tipo
+  quantidade
+  motivo
+}
+class Promocao {
+  percentual
+  canal
+  nivelMinimo: NivelFidelidade
+  inicio
+  fim
+}
+class Pedido {
+  canalPedido: CanalPedido
+  status: StatusPedido
+  subtotal
+  descontos
+  total
+  mudarStatus(novo)
+}
+class ItemPedido {
+  nomeProduto
+  quantidade
+  precoUnitario
+}
+class HistoricoStatus {
+  status
+  criadoEm
+}
+class Pagamento {
+  status: StatusPagamento
+  valor
+  transacaoId
+}
+interface GatewayPagamento {
+  cobrar(solicitacao)
+  estornar(transacaoId, valor)
+}
+class GatewayMock
+class "Regras do pedido" as Regras <<módulo de domínio>> {
+  validarCanal(perfil, canal)
+  validarTransicao(atual, novo)
+  validarCancelamento(perfil, atual)
+  calcularTotais(itens, promocao, pontos)
+}
+Unidade "1" -- "0..*" ItemCardapio
+Produto "1" -- "0..*" ItemCardapio
+Unidade "1" -- "0..*" Estoque
+Produto "1" -- "0..*" Estoque
+Estoque "1" *-- "0..*" MovimentoEstoque
+Unidade "0..1" -- "0..*" Usuario : trabalha em
+Unidade "1" -- "0..*" Pedido
+Usuario "0..1" -- "0..*" Pedido : cliente
+Usuario "1" *-- "0..*" Consentimento
+Usuario "1" *-- "0..1" ContaFidelidade
+ContaFidelidade "1" *-- "0..*" MovimentoPontos
+Promocao "0..1" -- "0..*" Pedido
+Pedido "1" *-- "1..*" ItemPedido
+Pedido "1" *-- "1..*" HistoricoStatus
+Pedido "1" -- "0..*" Pagamento
+ItemPedido "0..*" -- "1" Produto
+Pedido ..> Regras
+Pagamento ..> GatewayPagamento
+GatewayPagamento <|.. GatewayMock
+@enduml

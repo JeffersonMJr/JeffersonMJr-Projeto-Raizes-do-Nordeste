@@ -1,0 +1,5816 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Raízes do Nordeste: API de pedidos",
+    "description": "Pedidos multicanal da rede Raízes do Nordeste. Entre em `POST /auth/login`, copie o `accessToken` e use o botão **Authorize**. Todas as falhas seguem o modelo `ErroPadrao`.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/auth/login": {
+      "post": {
+        "tags": [
+          "Autenticação"
+        ],
+        "summary": "Login",
+        "description": "Autentica e devolve o token JWT. **Público.**",
+        "operationId": "login_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginSaida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/usuarios": {
+      "post": {
+        "tags": [
+          "Usuários e LGPD"
+        ],
+        "summary": "Cadastrar cliente",
+        "description": "Cria uma conta de cliente. **Público.** O perfil nunca é escolhido por quem se cadastra.",
+        "operationId": "cadastrar_cliente_usuarios_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClienteEntrada"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsuarioSaida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflito com uma regra de negócio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Usuários e LGPD"
+        ],
+        "summary": "Listar usuários",
+        "description": "Lista contas. O acesso fica registrado na auditoria. **Perfil: ADMIN.**",
+        "operationId": "listar_usuarios_usuarios_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Página, a partir de 1",
+              "default": 1,
+              "title": "Page"
+            },
+            "description": "Página, a partir de 1"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "Itens por página",
+              "default": 10,
+              "title": "Limit"
+            },
+            "description": "Itens por página"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pagina_UsuarioSaida_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sem permissão",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/usuarios/equipe": {
+      "post": {
+        "tags": [
+          "Usuários e LGPD"
+        ],
+        "summary": "Cadastrar equipe",
+        "description": "Cria uma conta interna ou de totem. **Perfil: ADMIN.**",
+        "operationId": "cadastrar_equipe_usuarios_equipe_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EquipeEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsuarioSaida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sem permissão",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflito com uma regra de negócio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/usuarios/me": {
+      "get": {
+        "tags": [
+          "Usuários e LGPD"
+        ],
+        "summary": "Meu perfil",
+        "description": "Mostra a conta autenticada. **Qualquer perfil.**",
+        "operationId": "meu_perfil_usuarios_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsuarioSaida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Usuários e LGPD"
+        ],
+        "summary": "Anonimizar minha conta",
+        "description": "Anonimiza a conta e encerra o acesso. Não tem volta. **Perfil: CLIENTE.**",
+        "operationId": "anonimizar_minha_conta_usuarios_me_delete",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sem permissão",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflito com uma regra de negócio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/usuarios/me/dados": {
+      "get": {
+        "tags": [
+          "Usuários e LGPD"
+        ],
+        "summary": "Exportar meus dados",
+        "description": "Reúne tudo o que a rede guarda sobre o titular (LGPD, art. 18). **Perfil: CLIENTE.**",
+        "operationId": "exportar_meus_dados_usuarios_me_dados_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeusDadosSaida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sem permissão",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/usuarios/me/consentimentos": {
+      "get": {
+        "tags": [
+          "Usuários e LGPD"
+        ],
+        "summary": "Listar consentimentos",
+        "description": "Histórico de consentimentos; vale o mais recente de cada finalidade. **Perfil: CLIENTE.**",
+        "operationId": "listar_consentimentos_usuarios_me_consentimentos_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ConsentimentoSaida"
+                  },
+                  "type": "array",
+                  "title": "Response Listar Consentimentos Usuarios Me Consentimentos Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sem permissão",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Usuários e LGPD"
+        ],
+        "summary": "Registrar consentimento",
+        "description": "Concede ou revoga um consentimento. **Perfil: CLIENTE.**",
+        "operationId": "registrar_consentimento_usuarios_me_consentimentos_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsentimentoEntrada"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsentimentoSaida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sem permissão",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/unidades": {
+      "get": {
+        "tags": [
+          "Unidades e cardápio"
+        ],
+        "summary": "Listar unidades",
+        "description": "Lista as unidades ativas da rede. **Público.**",
+        "operationId": "listar_unidades_unidades_get",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Página, a partir de 1",
+              "default": 1,
+              "title": "Page"
+            },
+            "description": "Página, a partir de 1"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "Itens por página",
+              "default": 10,
+              "title": "Limit"
+            },
+            "description": "Itens por página"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pagina_UnidadeSaida_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Unidades e cardápio"
+        ],
+        "summary": "Criar unidade",
+        "description": "Abre uma unidade. **Perfil: ADMIN.**",
+        "operationId": "criar_unidade_unidades_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UnidadeEntrada"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnidadeSaida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sem permissão",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflito com uma regra de negócio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/unidades/{unidade_id}": {
+      "get": {
+        "tags": [
+          "Unidades e cardápio"
+        ],
+        "summary": "Consultar unidade",
+        "description": "Mostra uma unidade. **Público.**",
+        "operationId": "consultar_unidade_unidades__unidade_id__get",
+        "parameters": [
+          {
+            "name": "unidade_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Unidade Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnidadeSaida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/unidades/{unidade_id}/cardapio": {
+      "get": {
+        "tags": [
+          "Unidades e cardápio"
+        ],
+        "summary": "Consultar cardápio",
+        "description": "Cardápio da unidade, com o preço local e a disponibilidade real. **Público.**",
+        "operationId": "consultar_cardapio_unidades__unidade_id__cardapio_get",
+        "parameters": [
+          {
+            "name": "unidade_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Unidade Id"
+            }
+          },
+          {
+            "name": "categoria",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 60
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Categoria"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Página, a partir de 1",
+              "default": 1,
+              "title": "Page"
+            },
+            "description": "Página, a partir de 1"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "Itens por página",
+              "default": 10,
+              "title": "Limit"
+            },
+            "description": "Itens por página"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pagina_CardapioSaida_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/unidades/{unidade_id}/cardapio/{produto_id}": {
+      "put": {
+        "tags": [
+          "Unidades e cardápio"
+        ],
+        "summary": "Definir item do cardápio",
+        "description": "Inclui ou altera um produto no cardápio. **Perfis: ADMIN, GERENTE da unidade.**",
+        "operationId": "definir_item_do_cardapio_unidades__unidade_id__cardapio__produto_id__put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "unidade_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Unidade Id"
+            }
+          },
+          {
+            "name": "produto_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Produto Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CardapioEntrada"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CardapioSaida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sem permissão",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflito com uma regra de negócio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/produtos": {
+      "get": {
+        "tags": [
+          "Produtos"
+        ],
+        "summary": "Listar produtos",
+        "description": "Lista os produtos ativos da rede. **Público.**",
+        "operationId": "listar_produtos_produtos_get",
+        "parameters": [
+          {
+            "name": "categoria",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 60
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Categoria"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Página, a partir de 1",
+              "default": 1,
+              "title": "Page"
+            },
+            "description": "Página, a partir de 1"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "Itens por página",
+              "default": 10,
+              "title": "Limit"
+            },
+            "description": "Itens por página"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pagina_ProdutoSaida_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Produtos"
+        ],
+        "summary": "Criar produto",
+        "description": "Cadastra um produto da rede. **Perfil: ADMIN.**",
+        "operationId": "criar_produto_produtos_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProdutoEntrada"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProdutoSaida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sem permissão",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflito com uma regra de negócio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/produtos/{produto_id}": {
+      "get": {
+        "tags": [
+          "Produtos"
+        ],
+        "summary": "Consultar produto",
+        "description": "Mostra um produto. **Público.**",
+        "operationId": "consultar_produto_produtos__produto_id__get",
+        "parameters": [
+          {
+            "name": "produto_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Produto Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProdutoSaida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Produtos"
+        ],
+        "summary": "Alterar produto",
+        "description": "Altera os campos enviados. **Perfil: ADMIN.**",
+        "operationId": "alterar_produto_produtos__produto_id__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "produto_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Produto Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProdutoAlteracao"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProdutoSaida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sem permissão",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflito com uma regra de negócio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Produtos"
+        ],
+        "summary": "Desativar produto",
+        "description": "Tira o produto de venda sem apagar o histórico. **Perfil: ADMIN.**",
+        "operationId": "desativar_produto_produtos__produto_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "produto_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Produto Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sem permissão",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/promocoes": {
+      "get": {
+        "tags": [
+          "Promoções"
+        ],
+        "summary": "Listar promoções",
+        "description": "Lista as promoções em vigor. No pedido vale a de maior percentual. **Público.**",
+        "operationId": "listar_promocoes_promocoes_get",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Página, a partir de 1",
+              "default": 1,
+              "title": "Page"
+            },
+            "description": "Página, a partir de 1"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "Itens por página",
+              "default": 10,
+              "title": "Limit"
+            },
+            "description": "Itens por página"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pagina_PromocaoSaida_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Promoções"
+        ],
+        "summary": "Criar promoção",
+        "description": "Cria uma promoção. **Perfis: ADMIN (rede), GERENTE (própria unidade).**",
+        "operationId": "criar_promocao_promocoes_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PromocaoEntrada"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PromocaoSaida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sem permissão",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/promocoes/{promocao_id}": {
+      "delete": {
+        "tags": [
+          "Promoções"
+        ],
+        "summary": "Encerrar promoção",
+        "description": "Encerra uma promoção. **Perfis: ADMIN, GERENTE da unidade.**",
+        "operationId": "encerrar_promocao_promocoes__promocao_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "promocao_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Promocao Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sem permissão",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/estoque": {
+      "get": {
+        "tags": [
+          "Estoque"
+        ],
+        "summary": "Consultar saldos",
+        "description": "Saldo por produto em uma unidade. **Perfis internos da unidade e ADMIN.**",
+        "operationId": "consultar_saldos_estoque_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "unidadeId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "examples": [
+                1
+              ],
+              "title": "Unidadeid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Página, a partir de 1",
+              "default": 1,
+              "title": "Page"
+            },
+            "description": "Página, a partir de 1"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "Itens por página",
+              "default": 10,
+              "title": "Limit"
+            },
+            "description": "Itens por página"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pagina_EstoqueSaida_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sem permissão",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/estoque/movimentacoes": {
+      "post": {
+        "tags": [
+          "Estoque"
+        ],
+        "summary": "Movimentar estoque",
+        "description": "Registra entrada ou saída manual. **Perfis: ADMIN, GERENTE da unidade.**",
+        "operationId": "movimentar_estoque_estoque_movimentacoes_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MovimentoEntrada"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MovimentoCriado"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sem permissão",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflito com uma regra de negócio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Estoque"
+        ],
+        "summary": "Listar movimentações",
+        "description": "Histórico do estoque, do mais novo ao mais antigo. **Perfis: ADMIN, GERENTE da unidade.**",
+        "operationId": "listar_movimentacoes_estoque_movimentacoes_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "unidadeId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "examples": [
+                1
+              ],
+              "title": "Unidadeid"
+            }
+          },
+          {
+            "name": "produtoId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Produtoid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Página, a partir de 1",
+              "default": 1,
+              "title": "Page"
+            },
+            "description": "Página, a partir de 1"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "Itens por página",
+              "default": 10,
+              "title": "Limit"
+            },
+            "description": "Itens por página"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pagina_MovimentoSaida_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sem permissão",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pedidos": {
+      "post": {
+        "tags": [
+          "Pedidos"
+        ],
+        "summary": "Criar pedido",
+        "description": "Cria o pedido, calcula o total e reserva o estoque. **Perfis: CLIENTE, TOTEM, ATENDENTE.**",
+        "operationId": "criar_pedido_pedidos_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "idempotency-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Evita pedido duplicado em reenvios",
+              "title": "Idempotency-Key"
+            },
+            "description": "Evita pedido duplicado em reenvios"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PedidoEntrada"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PedidoSaida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Repetição da mesma Idempotency-Key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PedidoSaida"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sem permissão",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflito com uma regra de negócio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Pedidos"
+        ],
+        "summary": "Listar pedidos",
+        "description": "Lista e filtra por canal, status e unidade. Cada perfil só vê o que lhe cabe.\n\n**Cliente e totem:** os próprios. **Equipe:** os da unidade. **ADMIN:** todos.",
+        "operationId": "listar_pedidos_pedidos_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "canalPedido",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/CanalPedido"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Canalpedido"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/StatusPedido"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "unidadeId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Unidadeid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Página, a partir de 1",
+              "default": 1,
+              "title": "Page"
+            },
+            "description": "Página, a partir de 1"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "Itens por página",
+              "default": 10,
+              "title": "Limit"
+            },
+            "description": "Itens por página"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pagina_PedidoSaida_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pedidos/{pedido_id}": {
+      "get": {
+        "tags": [
+          "Pedidos"
+        ],
+        "summary": "Consultar pedido",
+        "description": "Mostra o pedido com o histórico de status. **Dono, equipe da unidade ou ADMIN.**",
+        "operationId": "consultar_pedido_pedidos__pedido_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "pedido_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Pedido Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PedidoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pedidos/{pedido_id}/status": {
+      "patch": {
+        "tags": [
+          "Pedidos"
+        ],
+        "summary": "Atualizar status",
+        "description": "Avança o pedido. **EM_PREPARO e PRONTO: COZINHA. ENTREGUE: ATENDENTE. GERENTE e ADMIN: todos.**",
+        "operationId": "atualizar_status_pedidos__pedido_id__status_patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "pedido_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Pedido Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StatusEntrada"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PedidoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sem permissão",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflito com uma regra de negócio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pedidos/{pedido_id}/cancelamento": {
+      "post": {
+        "tags": [
+          "Pedidos"
+        ],
+        "summary": "Cancelar pedido",
+        "description": "Cancela e devolve estoque, pontos e pagamento. Com o preparo iniciado, só a gerência.\n\n**Perfis: CLIENTE (o próprio), TOTEM, ATENDENTE, GERENTE, ADMIN.**",
+        "operationId": "cancelar_pedido_pedidos__pedido_id__cancelamento_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "pedido_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Pedido Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelamentoEntrada"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PedidoDetalhe"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sem permissão",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflito com uma regra de negócio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pagamentos": {
+      "post": {
+        "tags": [
+          "Pagamentos"
+        ],
+        "summary": "Solicitar pagamento",
+        "description": "Envia a cobrança ao gateway simulado e atualiza o pedido.\n\nA recusa também responde 201: a tentativa foi registrada, com `status` RECUSADO.\n**Perfis: CLIENTE (o próprio), TOTEM, ATENDENTE, GERENTE, ADMIN.**",
+        "operationId": "solicitar_pagamento_pagamentos_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PagamentoEntrada"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagamentoCriado"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sem permissão",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflito com uma regra de negócio",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Serviço externo indisponível",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Pagamentos"
+        ],
+        "summary": "Listar pagamentos",
+        "description": "Tentativas de pagamento de um pedido. **Dono, equipe da unidade ou ADMIN.**",
+        "operationId": "listar_pagamentos_pagamentos_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "pedidoId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Pedidoid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PagamentoSaida"
+                  },
+                  "title": "Response Listar Pagamentos Pagamentos Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/fidelidade/saldo": {
+      "get": {
+        "tags": [
+          "Fidelidade"
+        ],
+        "summary": "Consultar saldo",
+        "description": "Saldo de pontos e nível, que sobe com a frequência. O resgate é feito em `usarPontos`, ao criar o pedido. **Perfil: CLIENTE.**",
+        "operationId": "consultar_saldo_fidelidade_saldo_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SaldoSaida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sem permissão",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/fidelidade/historico": {
+      "get": {
+        "tags": [
+          "Fidelidade"
+        ],
+        "summary": "Consultar histórico",
+        "description": "Ganhos, resgates e estornos de pontos. **Perfil: CLIENTE.**",
+        "operationId": "consultar_historico_fidelidade_historico_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Página, a partir de 1",
+              "default": 1,
+              "title": "Page"
+            },
+            "description": "Página, a partir de 1"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "Itens por página",
+              "default": 10,
+              "title": "Limit"
+            },
+            "description": "Itens por página"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pagina_PontosSaida_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sem permissão",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/relatorios/vendas": {
+      "get": {
+        "tags": [
+          "Relatórios"
+        ],
+        "summary": "Relatório de vendas",
+        "description": "Faturamento, descontos e ticket médio por unidade, região ou canal.\n\n**Perfis: ADMIN (rede), GERENTE (própria unidade).**",
+        "operationId": "relatorio_de_vendas_relatorios_vendas_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "agruparPor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Agrupamento",
+              "default": "UNIDADE"
+            }
+          },
+          {
+            "name": "inicio",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Padrão: 30 dias até a data final",
+              "title": "Inicio"
+            },
+            "description": "Padrão: 30 dias até a data final"
+          },
+          {
+            "name": "fim",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Padrão: hoje",
+              "title": "Fim"
+            },
+            "description": "Padrão: hoje"
+          },
+          {
+            "name": "unidadeId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Unidadeid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VendasSaida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sem permissão",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/relatorios/produtos": {
+      "get": {
+        "tags": [
+          "Relatórios"
+        ],
+        "summary": "Produtos mais vendidos",
+        "description": "Produtos em ordem de quantidade vendida.\n\n**Perfis: ADMIN (rede), GERENTE (própria unidade).**",
+        "operationId": "produtos_mais_vendidos_relatorios_produtos_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "inicio",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Padrão: 30 dias até a data final",
+              "title": "Inicio"
+            },
+            "description": "Padrão: 30 dias até a data final"
+          },
+          {
+            "name": "fim",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Padrão: hoje",
+              "title": "Fim"
+            },
+            "description": "Padrão: hoje"
+          },
+          {
+            "name": "unidadeId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Unidadeid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 10,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaisVendidosSaida"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sem permissão",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Não encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auditoria": {
+      "get": {
+        "tags": [
+          "Auditoria"
+        ],
+        "summary": "Consultar auditoria",
+        "description": "Registro de ações sensíveis, do mais novo ao mais antigo. **Perfil: ADMIN.**",
+        "operationId": "consultar_auditoria_auditoria_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "acao",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 60
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "examples": [
+                "PEDIDO_CRIADO"
+              ],
+              "title": "Acao"
+            }
+          },
+          {
+            "name": "recurso",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "examples": [
+                "pedido"
+              ],
+              "title": "Recurso"
+            }
+          },
+          {
+            "name": "recursoId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Recursoid"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Página, a partir de 1",
+              "default": 1,
+              "title": "Page"
+            },
+            "description": "Página, a partir de 1"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "description": "Itens por página",
+              "default": 10,
+              "title": "Limit"
+            },
+            "description": "Itens por página"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Pagina_AuditoriaSaida_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Sem permissão",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/saude": {
+      "get": {
+        "tags": [
+          "Saúde"
+        ],
+        "summary": "Verificar saúde",
+        "description": "Confere se a API responde e alcança o banco. **Público.**",
+        "operationId": "verificar_saude_saude_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Verificar Saude Saude Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroPadrao"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Agrupamento": {
+        "type": "string",
+        "enum": [
+          "UNIDADE",
+          "REGIAO",
+          "CANAL"
+        ],
+        "title": "Agrupamento"
+      },
+      "AuditoriaSaida": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "usuarioId": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Usuarioid"
+          },
+          "acao": {
+            "type": "string",
+            "title": "Acao",
+            "examples": [
+              "PEDIDO_STATUS_ALTERADO"
+            ]
+          },
+          "recurso": {
+            "type": "string",
+            "title": "Recurso",
+            "examples": [
+              "pedido"
+            ]
+          },
+          "recursoId": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recursoid"
+          },
+          "detalhes": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Detalhes",
+            "examples": [
+              {
+                "de": "PAGO",
+                "para": "EM_PREPARO"
+              }
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "title": "Requestid"
+          },
+          "criadoEm": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Criadoem"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "usuarioId",
+          "acao",
+          "recurso",
+          "recursoId",
+          "detalhes",
+          "requestId",
+          "criadoEm"
+        ],
+        "title": "AuditoriaSaida"
+      },
+      "CanalPedido": {
+        "type": "string",
+        "enum": [
+          "APP",
+          "TOTEM",
+          "BALCAO",
+          "PICKUP",
+          "WEB"
+        ],
+        "title": "CanalPedido"
+      },
+      "CancelamentoEntrada": {
+        "properties": {
+          "motivo": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Motivo",
+            "default": "",
+            "examples": [
+              "Cliente desistiu"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "CancelamentoEntrada"
+      },
+      "CardapioEntrada": {
+        "properties": {
+          "preco": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "maximum": 10000.0,
+                    "exclusiveMinimum": 0.0
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "examples": [
+                  18.5
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preco",
+            "description": "Nulo usa o preço da rede."
+          },
+          "disponivel": {
+            "type": "boolean",
+            "title": "Disponivel",
+            "default": true
+          },
+          "descricaoLocal": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Descricaolocal",
+            "description": "Variação regional da receita. Nulo usa a descrição da rede.",
+            "examples": [
+              "Com carne de sol de Caruaru"
+            ]
+          },
+          "vendaInicio": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vendainicio",
+            "description": "Produto de época. Nulo: sem limite.",
+            "examples": [
+              "2027-06-01"
+            ]
+          },
+          "vendaFim": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vendafim",
+            "examples": [
+              "2027-06-30"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "CardapioEntrada"
+      },
+      "CardapioSaida": {
+        "properties": {
+          "produtoId": {
+            "type": "integer",
+            "title": "Produtoid",
+            "examples": [
+              1
+            ]
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome",
+            "examples": [
+              "Tapioca de carne de sol"
+            ]
+          },
+          "descricao": {
+            "type": "string",
+            "title": "Descricao"
+          },
+          "categoria": {
+            "type": "string",
+            "title": "Categoria",
+            "examples": [
+              "Tapiocas"
+            ]
+          },
+          "preco": {
+            "type": "number",
+            "title": "Preco",
+            "examples": [
+              18.5
+            ]
+          },
+          "disponivel": {
+            "type": "boolean",
+            "title": "Disponivel",
+            "description": "Verdadeiro quando está à venda e tem estoque."
+          },
+          "vendaInicio": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vendainicio"
+          },
+          "vendaFim": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vendafim"
+          }
+        },
+        "type": "object",
+        "required": [
+          "produtoId",
+          "nome",
+          "descricao",
+          "categoria",
+          "preco",
+          "disponivel",
+          "vendaInicio",
+          "vendaFim"
+        ],
+        "title": "CardapioSaida"
+      },
+      "ClienteEntrada": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Nome",
+            "examples": [
+              "João Souza"
+            ]
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email",
+            "examples": [
+              "joao@exemplo.com"
+            ]
+          },
+          "senha": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 8,
+            "title": "Senha",
+            "examples": [
+              "Senha@123"
+            ]
+          },
+          "aceitaFidelidade": {
+            "type": "boolean",
+            "title": "Aceitafidelidade",
+            "description": "Consentimento para o programa de pontos. Nunca vem marcado.",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nome",
+          "email",
+          "senha"
+        ],
+        "title": "ClienteEntrada"
+      },
+      "ConsentimentoEntrada": {
+        "properties": {
+          "finalidade": {
+            "$ref": "#/components/schemas/FinalidadeConsentimento",
+            "examples": [
+              "FIDELIDADE"
+            ]
+          },
+          "concedido": {
+            "type": "boolean",
+            "title": "Concedido",
+            "examples": [
+              true
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "finalidade",
+          "concedido"
+        ],
+        "title": "ConsentimentoEntrada"
+      },
+      "ConsentimentoSaida": {
+        "properties": {
+          "finalidade": {
+            "$ref": "#/components/schemas/FinalidadeConsentimento"
+          },
+          "concedido": {
+            "type": "boolean",
+            "title": "Concedido"
+          },
+          "versaoTermo": {
+            "type": "string",
+            "title": "Versaotermo",
+            "examples": [
+              "2026-01"
+            ]
+          },
+          "registradoEm": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Registradoem"
+          }
+        },
+        "type": "object",
+        "required": [
+          "finalidade",
+          "concedido",
+          "versaoTermo",
+          "registradoEm"
+        ],
+        "title": "ConsentimentoSaida"
+      },
+      "DetalheErro": {
+        "properties": {
+          "field": {
+            "type": "string",
+            "title": "Field",
+            "examples": [
+              "itens[0].quantidade"
+            ]
+          },
+          "issue": {
+            "type": "string",
+            "title": "Issue",
+            "examples": [
+              "Disponível: 1"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "field",
+          "issue"
+        ],
+        "title": "DetalheErro"
+      },
+      "EquipeEntrada": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Nome",
+            "examples": [
+              "Ana Lima"
+            ]
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email",
+            "examples": [
+              "ana@raizes.com"
+            ]
+          },
+          "senha": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 8,
+            "title": "Senha",
+            "examples": [
+              "Senha@123"
+            ]
+          },
+          "perfil": {
+            "$ref": "#/components/schemas/Perfil",
+            "examples": [
+              "ATENDENTE"
+            ]
+          },
+          "unidadeId": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unidadeid",
+            "examples": [
+              1
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nome",
+          "email",
+          "senha",
+          "perfil"
+        ],
+        "title": "EquipeEntrada"
+      },
+      "ErroPadrao": {
+        "properties": {
+          "error": {
+            "type": "string",
+            "title": "Error",
+            "examples": [
+              "NOME_DO_ERRO"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "examples": [
+              "Mensagem legível."
+            ]
+          },
+          "details": {
+            "items": {
+              "$ref": "#/components/schemas/DetalheErro"
+            },
+            "type": "array",
+            "title": "Details"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          },
+          "path": {
+            "type": "string",
+            "title": "Path",
+            "examples": [
+              "/pedidos"
+            ]
+          },
+          "requestId": {
+            "type": "string",
+            "title": "Requestid",
+            "examples": [
+              "7f1c0a52-6a5e-4a0e-9a55-1d1f0f9f3f11"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "error",
+          "message",
+          "details",
+          "timestamp",
+          "path",
+          "requestId"
+        ],
+        "title": "ErroPadrao"
+      },
+      "EstoqueSaida": {
+        "properties": {
+          "unidadeId": {
+            "type": "integer",
+            "title": "Unidadeid",
+            "examples": [
+              1
+            ]
+          },
+          "produtoId": {
+            "type": "integer",
+            "title": "Produtoid",
+            "examples": [
+              1
+            ]
+          },
+          "produto": {
+            "type": "string",
+            "title": "Produto",
+            "examples": [
+              "Tapioca de carne de sol"
+            ]
+          },
+          "quantidade": {
+            "type": "integer",
+            "title": "Quantidade",
+            "examples": [
+              50
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "unidadeId",
+          "produtoId",
+          "produto",
+          "quantidade"
+        ],
+        "title": "EstoqueSaida"
+      },
+      "FinalidadeConsentimento": {
+        "type": "string",
+        "enum": [
+          "FIDELIDADE",
+          "MARKETING"
+        ],
+        "title": "FinalidadeConsentimento"
+      },
+      "FormaPagamento": {
+        "type": "string",
+        "enum": [
+          "MOCK",
+          "PIX",
+          "CARTAO"
+        ],
+        "title": "FormaPagamento"
+      },
+      "FormatoUnidade": {
+        "type": "string",
+        "enum": [
+          "COMPLETA",
+          "REDUZIDA"
+        ],
+        "title": "FormatoUnidade"
+      },
+      "HistoricoSaida": {
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/StatusPedido"
+          },
+          "criadoEm": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Criadoem"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "criadoEm"
+        ],
+        "title": "HistoricoSaida"
+      },
+      "ItemEntrada": {
+        "properties": {
+          "produtoId": {
+            "type": "integer",
+            "title": "Produtoid",
+            "examples": [
+              1
+            ]
+          },
+          "quantidade": {
+            "type": "integer",
+            "maximum": 100.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Quantidade",
+            "examples": [
+              2
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "produtoId",
+          "quantidade"
+        ],
+        "title": "ItemEntrada"
+      },
+      "ItemSaida": {
+        "properties": {
+          "produtoId": {
+            "type": "integer",
+            "title": "Produtoid",
+            "examples": [
+              1
+            ]
+          },
+          "nomeProduto": {
+            "type": "string",
+            "title": "Nomeproduto",
+            "examples": [
+              "Tapioca de carne de sol"
+            ]
+          },
+          "quantidade": {
+            "type": "integer",
+            "title": "Quantidade",
+            "examples": [
+              2
+            ]
+          },
+          "precoUnitario": {
+            "type": "number",
+            "title": "Precounitario",
+            "examples": [
+              18.5
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "produtoId",
+          "nomeProduto",
+          "quantidade",
+          "precoUnitario"
+        ],
+        "title": "ItemSaida"
+      },
+      "LinhaProduto": {
+        "properties": {
+          "produtoId": {
+            "type": "integer",
+            "title": "Produtoid",
+            "examples": [
+              1
+            ]
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome",
+            "examples": [
+              "Tapioca de carne de sol"
+            ]
+          },
+          "quantidade": {
+            "type": "integer",
+            "title": "Quantidade",
+            "examples": [
+              24
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "produtoId",
+          "nome",
+          "quantidade"
+        ],
+        "title": "LinhaProduto"
+      },
+      "LinhaVendas": {
+        "properties": {
+          "grupo": {
+            "type": "string",
+            "title": "Grupo",
+            "examples": [
+              "Raízes Recife Antigo"
+            ]
+          },
+          "pedidos": {
+            "type": "integer",
+            "title": "Pedidos",
+            "examples": [
+              12
+            ]
+          },
+          "faturamento": {
+            "type": "number",
+            "title": "Faturamento",
+            "examples": [
+              420.5
+            ]
+          },
+          "descontos": {
+            "type": "number",
+            "title": "Descontos",
+            "examples": [
+              31.2
+            ]
+          },
+          "ticketMedio": {
+            "type": "number",
+            "title": "Ticketmedio",
+            "examples": [
+              35.04
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "grupo",
+          "pedidos",
+          "faturamento",
+          "descontos",
+          "ticketMedio"
+        ],
+        "title": "LinhaVendas"
+      },
+      "LoginEntrada": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email",
+            "examples": [
+              "maria@exemplo.com"
+            ]
+          },
+          "senha": {
+            "type": "string",
+            "maxLength": 128,
+            "title": "Senha",
+            "examples": [
+              "Senha@123"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "email",
+          "senha"
+        ],
+        "title": "LoginEntrada"
+      },
+      "LoginSaida": {
+        "properties": {
+          "accessToken": {
+            "type": "string",
+            "title": "Accesstoken",
+            "examples": [
+              "eyJhbGciOiJIUzI1NiIs..."
+            ]
+          },
+          "tokenType": {
+            "type": "string",
+            "title": "Tokentype",
+            "examples": [
+              "Bearer"
+            ]
+          },
+          "expiresIn": {
+            "type": "integer",
+            "title": "Expiresin",
+            "examples": [
+              3600
+            ]
+          },
+          "user": {
+            "$ref": "#/components/schemas/UsuarioResumo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "accessToken",
+          "tokenType",
+          "expiresIn",
+          "user"
+        ],
+        "title": "LoginSaida"
+      },
+      "MaisVendidosSaida": {
+        "properties": {
+          "inicio": {
+            "type": "string",
+            "format": "date",
+            "title": "Inicio"
+          },
+          "fim": {
+            "type": "string",
+            "format": "date",
+            "title": "Fim"
+          },
+          "linhas": {
+            "items": {
+              "$ref": "#/components/schemas/LinhaProduto"
+            },
+            "type": "array",
+            "title": "Linhas"
+          }
+        },
+        "type": "object",
+        "required": [
+          "inicio",
+          "fim",
+          "linhas"
+        ],
+        "title": "MaisVendidosSaida"
+      },
+      "MeusDadosSaida": {
+        "properties": {
+          "cadastro": {
+            "$ref": "#/components/schemas/UsuarioSaida"
+          },
+          "consentimentos": {
+            "items": {
+              "$ref": "#/components/schemas/ConsentimentoSaida"
+            },
+            "type": "array",
+            "title": "Consentimentos"
+          },
+          "pontos": {
+            "type": "integer",
+            "title": "Pontos"
+          },
+          "pedidos": {
+            "items": {
+              "$ref": "#/components/schemas/PedidoSaida"
+            },
+            "type": "array",
+            "title": "Pedidos"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cadastro",
+          "consentimentos",
+          "pontos",
+          "pedidos"
+        ],
+        "title": "MeusDadosSaida"
+      },
+      "MovimentoCriado": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "tipo": {
+            "$ref": "#/components/schemas/TipoMovimentoEstoque"
+          },
+          "quantidade": {
+            "type": "integer",
+            "title": "Quantidade",
+            "examples": [
+              20
+            ]
+          },
+          "motivo": {
+            "type": "string",
+            "title": "Motivo"
+          },
+          "pedidoId": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pedidoid"
+          },
+          "criadoEm": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Criadoem"
+          },
+          "saldoAtual": {
+            "type": "integer",
+            "title": "Saldoatual",
+            "examples": [
+              70
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "tipo",
+          "quantidade",
+          "motivo",
+          "pedidoId",
+          "criadoEm",
+          "saldoAtual"
+        ],
+        "title": "MovimentoCriado"
+      },
+      "MovimentoEntrada": {
+        "properties": {
+          "unidadeId": {
+            "type": "integer",
+            "title": "Unidadeid",
+            "examples": [
+              1
+            ]
+          },
+          "produtoId": {
+            "type": "integer",
+            "title": "Produtoid",
+            "examples": [
+              1
+            ]
+          },
+          "tipo": {
+            "$ref": "#/components/schemas/TipoManual",
+            "examples": [
+              "ENTRADA"
+            ]
+          },
+          "quantidade": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Quantidade",
+            "examples": [
+              20
+            ]
+          },
+          "motivo": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Motivo",
+            "default": "",
+            "examples": [
+              "Compra do fornecedor"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "unidadeId",
+          "produtoId",
+          "tipo",
+          "quantidade"
+        ],
+        "title": "MovimentoEntrada"
+      },
+      "MovimentoSaida": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "tipo": {
+            "$ref": "#/components/schemas/TipoMovimentoEstoque"
+          },
+          "quantidade": {
+            "type": "integer",
+            "title": "Quantidade",
+            "examples": [
+              20
+            ]
+          },
+          "motivo": {
+            "type": "string",
+            "title": "Motivo"
+          },
+          "pedidoId": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pedidoid"
+          },
+          "criadoEm": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Criadoem"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "tipo",
+          "quantidade",
+          "motivo",
+          "pedidoId",
+          "criadoEm"
+        ],
+        "title": "MovimentoSaida"
+      },
+      "NivelFidelidade": {
+        "type": "string",
+        "enum": [
+          "BRONZE",
+          "PRATA",
+          "OURO"
+        ],
+        "title": "NivelFidelidade"
+      },
+      "PagamentoCriado": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id",
+            "examples": [
+              1
+            ]
+          },
+          "pedidoId": {
+            "type": "integer",
+            "title": "Pedidoid",
+            "examples": [
+              1
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/StatusPagamento",
+            "examples": [
+              "APROVADO"
+            ]
+          },
+          "forma": {
+            "$ref": "#/components/schemas/FormaPagamento",
+            "examples": [
+              "MOCK"
+            ]
+          },
+          "valor": {
+            "type": "number",
+            "title": "Valor",
+            "examples": [
+              33.3
+            ]
+          },
+          "transacaoId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transacaoid",
+            "examples": [
+              "mock_5b0c3f"
+            ]
+          },
+          "mensagem": {
+            "type": "string",
+            "title": "Mensagem",
+            "examples": [
+              "Pagamento aprovado."
+            ]
+          },
+          "criadoEm": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Criadoem"
+          },
+          "statusPedido": {
+            "$ref": "#/components/schemas/StatusPedido",
+            "examples": [
+              "PAGO"
+            ]
+          },
+          "retornoGateway": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Retornogateway",
+            "examples": [
+              {
+                "provider": "GATEWAY_MOCK",
+                "status": "approved"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "pedidoId",
+          "status",
+          "forma",
+          "valor",
+          "transacaoId",
+          "mensagem",
+          "criadoEm",
+          "statusPedido",
+          "retornoGateway"
+        ],
+        "title": "PagamentoCriado"
+      },
+      "PagamentoEntrada": {
+        "properties": {
+          "pedidoId": {
+            "type": "integer",
+            "title": "Pedidoid",
+            "examples": [
+              1
+            ]
+          },
+          "simularResultado": {
+            "$ref": "#/components/schemas/ResultadoSimulado",
+            "description": "Só existe no mock: escolhe a resposta do gateway.",
+            "default": "APROVADO",
+            "examples": [
+              "APROVADO"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "pedidoId"
+        ],
+        "title": "PagamentoEntrada"
+      },
+      "PagamentoSaida": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id",
+            "examples": [
+              1
+            ]
+          },
+          "pedidoId": {
+            "type": "integer",
+            "title": "Pedidoid",
+            "examples": [
+              1
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/StatusPagamento",
+            "examples": [
+              "APROVADO"
+            ]
+          },
+          "forma": {
+            "$ref": "#/components/schemas/FormaPagamento",
+            "examples": [
+              "MOCK"
+            ]
+          },
+          "valor": {
+            "type": "number",
+            "title": "Valor",
+            "examples": [
+              33.3
+            ]
+          },
+          "transacaoId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transacaoid",
+            "examples": [
+              "mock_5b0c3f"
+            ]
+          },
+          "mensagem": {
+            "type": "string",
+            "title": "Mensagem",
+            "examples": [
+              "Pagamento aprovado."
+            ]
+          },
+          "criadoEm": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Criadoem"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "pedidoId",
+          "status",
+          "forma",
+          "valor",
+          "transacaoId",
+          "mensagem",
+          "criadoEm"
+        ],
+        "title": "PagamentoSaida"
+      },
+      "Pagina_AuditoriaSaida_": {
+        "properties": {
+          "dados": {
+            "items": {
+              "$ref": "#/components/schemas/AuditoriaSaida"
+            },
+            "type": "array",
+            "title": "Dados"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page",
+            "examples": [
+              1
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit",
+            "examples": [
+              10
+            ]
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "examples": [
+              1
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "dados",
+          "page",
+          "limit",
+          "total"
+        ],
+        "title": "Pagina[AuditoriaSaida]"
+      },
+      "Pagina_CardapioSaida_": {
+        "properties": {
+          "dados": {
+            "items": {
+              "$ref": "#/components/schemas/CardapioSaida"
+            },
+            "type": "array",
+            "title": "Dados"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page",
+            "examples": [
+              1
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit",
+            "examples": [
+              10
+            ]
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "examples": [
+              1
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "dados",
+          "page",
+          "limit",
+          "total"
+        ],
+        "title": "Pagina[CardapioSaida]"
+      },
+      "Pagina_EstoqueSaida_": {
+        "properties": {
+          "dados": {
+            "items": {
+              "$ref": "#/components/schemas/EstoqueSaida"
+            },
+            "type": "array",
+            "title": "Dados"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page",
+            "examples": [
+              1
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit",
+            "examples": [
+              10
+            ]
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "examples": [
+              1
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "dados",
+          "page",
+          "limit",
+          "total"
+        ],
+        "title": "Pagina[EstoqueSaida]"
+      },
+      "Pagina_MovimentoSaida_": {
+        "properties": {
+          "dados": {
+            "items": {
+              "$ref": "#/components/schemas/MovimentoSaida"
+            },
+            "type": "array",
+            "title": "Dados"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page",
+            "examples": [
+              1
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit",
+            "examples": [
+              10
+            ]
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "examples": [
+              1
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "dados",
+          "page",
+          "limit",
+          "total"
+        ],
+        "title": "Pagina[MovimentoSaida]"
+      },
+      "Pagina_PedidoSaida_": {
+        "properties": {
+          "dados": {
+            "items": {
+              "$ref": "#/components/schemas/PedidoSaida"
+            },
+            "type": "array",
+            "title": "Dados"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page",
+            "examples": [
+              1
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit",
+            "examples": [
+              10
+            ]
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "examples": [
+              1
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "dados",
+          "page",
+          "limit",
+          "total"
+        ],
+        "title": "Pagina[PedidoSaida]"
+      },
+      "Pagina_PontosSaida_": {
+        "properties": {
+          "dados": {
+            "items": {
+              "$ref": "#/components/schemas/PontosSaida"
+            },
+            "type": "array",
+            "title": "Dados"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page",
+            "examples": [
+              1
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit",
+            "examples": [
+              10
+            ]
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "examples": [
+              1
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "dados",
+          "page",
+          "limit",
+          "total"
+        ],
+        "title": "Pagina[PontosSaida]"
+      },
+      "Pagina_ProdutoSaida_": {
+        "properties": {
+          "dados": {
+            "items": {
+              "$ref": "#/components/schemas/ProdutoSaida"
+            },
+            "type": "array",
+            "title": "Dados"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page",
+            "examples": [
+              1
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit",
+            "examples": [
+              10
+            ]
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "examples": [
+              1
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "dados",
+          "page",
+          "limit",
+          "total"
+        ],
+        "title": "Pagina[ProdutoSaida]"
+      },
+      "Pagina_PromocaoSaida_": {
+        "properties": {
+          "dados": {
+            "items": {
+              "$ref": "#/components/schemas/PromocaoSaida"
+            },
+            "type": "array",
+            "title": "Dados"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page",
+            "examples": [
+              1
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit",
+            "examples": [
+              10
+            ]
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "examples": [
+              1
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "dados",
+          "page",
+          "limit",
+          "total"
+        ],
+        "title": "Pagina[PromocaoSaida]"
+      },
+      "Pagina_UnidadeSaida_": {
+        "properties": {
+          "dados": {
+            "items": {
+              "$ref": "#/components/schemas/UnidadeSaida"
+            },
+            "type": "array",
+            "title": "Dados"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page",
+            "examples": [
+              1
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit",
+            "examples": [
+              10
+            ]
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "examples": [
+              1
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "dados",
+          "page",
+          "limit",
+          "total"
+        ],
+        "title": "Pagina[UnidadeSaida]"
+      },
+      "Pagina_UsuarioSaida_": {
+        "properties": {
+          "dados": {
+            "items": {
+              "$ref": "#/components/schemas/UsuarioSaida"
+            },
+            "type": "array",
+            "title": "Dados"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page",
+            "examples": [
+              1
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit",
+            "examples": [
+              10
+            ]
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "examples": [
+              1
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "dados",
+          "page",
+          "limit",
+          "total"
+        ],
+        "title": "Pagina[UsuarioSaida]"
+      },
+      "PedidoDetalhe": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id",
+            "examples": [
+              1
+            ]
+          },
+          "canalPedido": {
+            "$ref": "#/components/schemas/CanalPedido",
+            "examples": [
+              "APP"
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/StatusPedido",
+            "examples": [
+              "AGUARDANDO_PAGAMENTO"
+            ]
+          },
+          "unidadeId": {
+            "type": "integer",
+            "title": "Unidadeid",
+            "examples": [
+              1
+            ]
+          },
+          "clienteId": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clienteid",
+            "examples": [
+              7
+            ]
+          },
+          "formaPagamento": {
+            "$ref": "#/components/schemas/FormaPagamento",
+            "examples": [
+              "MOCK"
+            ]
+          },
+          "subtotal": {
+            "type": "number",
+            "title": "Subtotal",
+            "examples": [
+              37.0
+            ]
+          },
+          "descontoPromocao": {
+            "type": "number",
+            "title": "Descontopromocao",
+            "examples": [
+              3.7
+            ]
+          },
+          "descontoNivel": {
+            "type": "number",
+            "title": "Descontonivel",
+            "examples": [
+              0.0
+            ]
+          },
+          "descontoPontos": {
+            "type": "number",
+            "title": "Descontopontos",
+            "examples": [
+              0.0
+            ]
+          },
+          "pontosUsados": {
+            "type": "integer",
+            "title": "Pontosusados",
+            "examples": [
+              0
+            ]
+          },
+          "total": {
+            "type": "number",
+            "title": "Total",
+            "examples": [
+              33.3
+            ]
+          },
+          "itens": {
+            "items": {
+              "$ref": "#/components/schemas/ItemSaida"
+            },
+            "type": "array",
+            "title": "Itens"
+          },
+          "criadoEm": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Criadoem"
+          },
+          "historico": {
+            "items": {
+              "$ref": "#/components/schemas/HistoricoSaida"
+            },
+            "type": "array",
+            "title": "Historico"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "canalPedido",
+          "status",
+          "unidadeId",
+          "clienteId",
+          "formaPagamento",
+          "subtotal",
+          "descontoPromocao",
+          "descontoNivel",
+          "descontoPontos",
+          "pontosUsados",
+          "total",
+          "itens",
+          "criadoEm",
+          "historico"
+        ],
+        "title": "PedidoDetalhe"
+      },
+      "PedidoEntrada": {
+        "properties": {
+          "canalPedido": {
+            "$ref": "#/components/schemas/CanalPedido",
+            "description": "Canal de origem. Obrigatório.",
+            "examples": [
+              "APP"
+            ]
+          },
+          "unidadeId": {
+            "type": "integer",
+            "title": "Unidadeid",
+            "examples": [
+              1
+            ]
+          },
+          "clienteId": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clienteid",
+            "description": "Opcional no balcão e no totem. No app, é o próprio usuário.",
+            "examples": [
+              7
+            ]
+          },
+          "itens": {
+            "items": {
+              "$ref": "#/components/schemas/ItemEntrada"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Itens"
+          },
+          "formaPagamento": {
+            "$ref": "#/components/schemas/FormaPagamento",
+            "examples": [
+              "MOCK"
+            ]
+          },
+          "usarPontos": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Usarpontos",
+            "default": 0,
+            "examples": [
+              0
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "canalPedido",
+          "unidadeId",
+          "itens",
+          "formaPagamento"
+        ],
+        "title": "PedidoEntrada"
+      },
+      "PedidoSaida": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id",
+            "examples": [
+              1
+            ]
+          },
+          "canalPedido": {
+            "$ref": "#/components/schemas/CanalPedido",
+            "examples": [
+              "APP"
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/StatusPedido",
+            "examples": [
+              "AGUARDANDO_PAGAMENTO"
+            ]
+          },
+          "unidadeId": {
+            "type": "integer",
+            "title": "Unidadeid",
+            "examples": [
+              1
+            ]
+          },
+          "clienteId": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clienteid",
+            "examples": [
+              7
+            ]
+          },
+          "formaPagamento": {
+            "$ref": "#/components/schemas/FormaPagamento",
+            "examples": [
+              "MOCK"
+            ]
+          },
+          "subtotal": {
+            "type": "number",
+            "title": "Subtotal",
+            "examples": [
+              37.0
+            ]
+          },
+          "descontoPromocao": {
+            "type": "number",
+            "title": "Descontopromocao",
+            "examples": [
+              3.7
+            ]
+          },
+          "descontoNivel": {
+            "type": "number",
+            "title": "Descontonivel",
+            "examples": [
+              0.0
+            ]
+          },
+          "descontoPontos": {
+            "type": "number",
+            "title": "Descontopontos",
+            "examples": [
+              0.0
+            ]
+          },
+          "pontosUsados": {
+            "type": "integer",
+            "title": "Pontosusados",
+            "examples": [
+              0
+            ]
+          },
+          "total": {
+            "type": "number",
+            "title": "Total",
+            "examples": [
+              33.3
+            ]
+          },
+          "itens": {
+            "items": {
+              "$ref": "#/components/schemas/ItemSaida"
+            },
+            "type": "array",
+            "title": "Itens"
+          },
+          "criadoEm": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Criadoem"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "canalPedido",
+          "status",
+          "unidadeId",
+          "clienteId",
+          "formaPagamento",
+          "subtotal",
+          "descontoPromocao",
+          "descontoNivel",
+          "descontoPontos",
+          "pontosUsados",
+          "total",
+          "itens",
+          "criadoEm"
+        ],
+        "title": "PedidoSaida"
+      },
+      "Perfil": {
+        "type": "string",
+        "enum": [
+          "ADMIN",
+          "GERENTE",
+          "ATENDENTE",
+          "COZINHA",
+          "TOTEM",
+          "CLIENTE"
+        ],
+        "title": "Perfil"
+      },
+      "PontosSaida": {
+        "properties": {
+          "tipo": {
+            "$ref": "#/components/schemas/TipoMovimentoPontos",
+            "examples": [
+              "GANHO"
+            ]
+          },
+          "pontos": {
+            "type": "integer",
+            "title": "Pontos",
+            "examples": [
+              33
+            ]
+          },
+          "pedidoId": {
+            "type": "integer",
+            "title": "Pedidoid",
+            "examples": [
+              1
+            ]
+          },
+          "criadoEm": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Criadoem"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tipo",
+          "pontos",
+          "pedidoId",
+          "criadoEm"
+        ],
+        "title": "PontosSaida"
+      },
+      "ProdutoAlteracao": {
+        "properties": {
+          "nome": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nome"
+          },
+          "descricao": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Descricao"
+          },
+          "categoria": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120,
+                "minLength": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Categoria"
+          },
+          "preco": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "maximum": 10000.0,
+                    "exclusiveMinimum": 0.0
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "examples": [
+                  18.5
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preco"
+          },
+          "exigeCozinhaCompleta": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exigecozinhacompleta"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ProdutoAlteracao"
+      },
+      "ProdutoEntrada": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Nome",
+            "examples": [
+              "Bolo de rolo"
+            ]
+          },
+          "descricao": {
+            "type": "string",
+            "maxLength": 500,
+            "title": "Descricao",
+            "default": "",
+            "examples": [
+              "Fatia com goiabada"
+            ]
+          },
+          "categoria": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Categoria",
+            "examples": [
+              "Doces"
+            ]
+          },
+          "preco": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Preco",
+            "examples": [
+              18.5
+            ]
+          },
+          "exigeCozinhaCompleta": {
+            "type": "boolean",
+            "title": "Exigecozinhacompleta",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nome",
+          "categoria",
+          "preco"
+        ],
+        "title": "ProdutoEntrada"
+      },
+      "ProdutoSaida": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id",
+            "examples": [
+              1
+            ]
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome",
+            "examples": [
+              "Tapioca de carne de sol"
+            ]
+          },
+          "descricao": {
+            "type": "string",
+            "title": "Descricao"
+          },
+          "categoria": {
+            "type": "string",
+            "title": "Categoria",
+            "examples": [
+              "Tapiocas"
+            ]
+          },
+          "preco": {
+            "type": "number",
+            "title": "Preco",
+            "examples": [
+              18.5
+            ]
+          },
+          "exigeCozinhaCompleta": {
+            "type": "boolean",
+            "title": "Exigecozinhacompleta",
+            "examples": [
+              false
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nome",
+          "descricao",
+          "categoria",
+          "preco",
+          "exigeCozinhaCompleta"
+        ],
+        "title": "ProdutoSaida"
+      },
+      "PromocaoEntrada": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Nome",
+            "examples": [
+              "São João no app"
+            ]
+          },
+          "percentual": {
+            "type": "integer",
+            "maximum": 90.0,
+            "minimum": 1.0,
+            "title": "Percentual",
+            "examples": [
+              10
+            ]
+          },
+          "unidadeId": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unidadeid",
+            "description": "Nulo vale para toda a rede.",
+            "examples": [
+              1
+            ]
+          },
+          "canal": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CanalPedido"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Nulo vale para todos.",
+            "examples": [
+              "APP"
+            ]
+          },
+          "nivelMinimo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NivelFidelidade"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Campanha para clientes a partir deste nível. Nulo vale para todos.",
+            "examples": [
+              "PRATA"
+            ]
+          },
+          "inicio": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Inicio",
+            "examples": [
+              "2027-06-01T00:00:00-03:00"
+            ]
+          },
+          "fim": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fim",
+            "examples": [
+              "2027-07-01T00:00:00-03:00"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nome",
+          "percentual",
+          "inicio",
+          "fim"
+        ],
+        "title": "PromocaoEntrada"
+      },
+      "PromocaoSaida": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome"
+          },
+          "percentual": {
+            "type": "integer",
+            "title": "Percentual"
+          },
+          "unidadeId": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unidadeid"
+          },
+          "canal": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CanalPedido"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "nivelMinimo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NivelFidelidade"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "inicio": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Inicio"
+          },
+          "fim": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fim"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nome",
+          "percentual",
+          "unidadeId",
+          "canal",
+          "nivelMinimo",
+          "inicio",
+          "fim"
+        ],
+        "title": "PromocaoSaida"
+      },
+      "ResultadoSimulado": {
+        "type": "string",
+        "enum": [
+          "APROVADO",
+          "RECUSADO",
+          "INDISPONIVEL"
+        ],
+        "title": "ResultadoSimulado"
+      },
+      "SaldoSaida": {
+        "properties": {
+          "participa": {
+            "type": "boolean",
+            "title": "Participa",
+            "examples": [
+              true
+            ]
+          },
+          "pontos": {
+            "type": "integer",
+            "title": "Pontos",
+            "examples": [
+              120
+            ]
+          },
+          "valorEmReais": {
+            "type": "number",
+            "title": "Valoremreais",
+            "examples": [
+              6.0
+            ]
+          },
+          "nivel": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NivelFidelidade"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Nulo sem consentimento.",
+            "examples": [
+              "PRATA"
+            ]
+          },
+          "descontoPercentual": {
+            "type": "integer",
+            "title": "Descontopercentual",
+            "examples": [
+              4
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "participa",
+          "pontos",
+          "valorEmReais",
+          "nivel",
+          "descontoPercentual"
+        ],
+        "title": "SaldoSaida"
+      },
+      "StatusEntrada": {
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/StatusPedido",
+            "examples": [
+              "EM_PREPARO"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "StatusEntrada"
+      },
+      "StatusPagamento": {
+        "type": "string",
+        "enum": [
+          "PENDENTE",
+          "APROVADO",
+          "RECUSADO",
+          "FALHA",
+          "ESTORNADO"
+        ],
+        "title": "StatusPagamento"
+      },
+      "StatusPedido": {
+        "type": "string",
+        "enum": [
+          "AGUARDANDO_PAGAMENTO",
+          "PAGAMENTO_RECUSADO",
+          "PAGO",
+          "EM_PREPARO",
+          "PRONTO",
+          "ENTREGUE",
+          "CANCELADO"
+        ],
+        "title": "StatusPedido"
+      },
+      "TipoManual": {
+        "type": "string",
+        "enum": [
+          "ENTRADA",
+          "SAIDA"
+        ],
+        "title": "TipoManual"
+      },
+      "TipoMovimentoEstoque": {
+        "type": "string",
+        "enum": [
+          "ENTRADA",
+          "SAIDA",
+          "RESERVA",
+          "DEVOLUCAO"
+        ],
+        "title": "TipoMovimentoEstoque"
+      },
+      "TipoMovimentoPontos": {
+        "type": "string",
+        "enum": [
+          "GANHO",
+          "RESGATE",
+          "ESTORNO"
+        ],
+        "title": "TipoMovimentoPontos"
+      },
+      "UnidadeEntrada": {
+        "properties": {
+          "nome": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Nome",
+            "examples": [
+              "Raízes Recife Antigo"
+            ]
+          },
+          "cidade": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Cidade",
+            "examples": [
+              "Recife"
+            ]
+          },
+          "uf": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "title": "Uf",
+            "examples": [
+              "PE"
+            ]
+          },
+          "formato": {
+            "$ref": "#/components/schemas/FormatoUnidade",
+            "description": "REDUZIDA não vende produtos que exigem cozinha completa.",
+            "default": "COMPLETA",
+            "examples": [
+              "COMPLETA"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nome",
+          "cidade",
+          "uf"
+        ],
+        "title": "UnidadeEntrada"
+      },
+      "UnidadeSaida": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id",
+            "examples": [
+              1
+            ]
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome",
+            "examples": [
+              "Raízes Recife Antigo"
+            ]
+          },
+          "cidade": {
+            "type": "string",
+            "title": "Cidade",
+            "examples": [
+              "Recife"
+            ]
+          },
+          "uf": {
+            "type": "string",
+            "title": "Uf",
+            "examples": [
+              "PE"
+            ]
+          },
+          "formato": {
+            "$ref": "#/components/schemas/FormatoUnidade",
+            "examples": [
+              "COMPLETA"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nome",
+          "cidade",
+          "uf",
+          "formato"
+        ],
+        "title": "UnidadeSaida"
+      },
+      "UsuarioResumo": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id",
+            "examples": [
+              7
+            ]
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome",
+            "examples": [
+              "Maria Silva"
+            ]
+          },
+          "perfil": {
+            "$ref": "#/components/schemas/Perfil",
+            "examples": [
+              "CLIENTE"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nome",
+          "perfil"
+        ],
+        "title": "UsuarioResumo"
+      },
+      "UsuarioSaida": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id",
+            "examples": [
+              7
+            ]
+          },
+          "nome": {
+            "type": "string",
+            "title": "Nome",
+            "examples": [
+              "Maria Silva"
+            ]
+          },
+          "perfil": {
+            "$ref": "#/components/schemas/Perfil",
+            "examples": [
+              "CLIENTE"
+            ]
+          },
+          "email": {
+            "type": "string",
+            "title": "Email",
+            "examples": [
+              "maria@exemplo.com"
+            ]
+          },
+          "unidadeId": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unidadeid",
+            "examples": [
+              null
+            ]
+          },
+          "criadoEm": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Criadoem"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nome",
+          "perfil",
+          "email",
+          "unidadeId",
+          "criadoEm"
+        ],
+        "title": "UsuarioSaida"
+      },
+      "VendasSaida": {
+        "properties": {
+          "inicio": {
+            "type": "string",
+            "format": "date",
+            "title": "Inicio"
+          },
+          "fim": {
+            "type": "string",
+            "format": "date",
+            "title": "Fim"
+          },
+          "agruparPor": {
+            "$ref": "#/components/schemas/Agrupamento"
+          },
+          "linhas": {
+            "items": {
+              "$ref": "#/components/schemas/LinhaVendas"
+            },
+            "type": "array",
+            "title": "Linhas"
+          }
+        },
+        "type": "object",
+        "required": [
+          "inicio",
+          "fim",
+          "agruparPor",
+          "linhas"
+        ],
+        "title": "VendasSaida"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "description": "accessToken devolvido por POST /auth/login",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

@@ -1,0 +1,188 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName Liberation Sans
+skinparam class {
+  BackgroundColor #FFF8EF
+  BorderColor #8A4B14
+}
+hide circle
+hide empty members
+entity produtos {
+  id: integer <<PK>>
+  --
+  nome: string <<UK>>
+  descricao: string
+  categoria: string
+  preco_centavos: integer
+  exige_cozinha_completa: boolean
+  ativo: boolean
+}
+entity unidades {
+  id: integer <<PK>>
+  --
+  nome: string <<UK>>
+  cidade: string
+  uf: string
+  formato: enum
+  ativa: boolean
+}
+entity estoques {
+  id: integer <<PK>>
+  --
+  unidade_id: integer <<FK, UK>>
+  produto_id: integer <<FK, UK>>
+  quantidade: integer
+}
+entity itens_cardapio {
+  unidade_id: integer <<PK, FK>>
+  produto_id: integer <<PK, FK>>
+  --
+  preco_centavos: integer?
+  disponivel: boolean
+  descricao_local: string?
+  venda_inicio: date?
+  venda_fim: date?
+}
+entity promocoes {
+  id: integer <<PK>>
+  --
+  nome: string
+  percentual: integer
+  unidade_id: integer? <<FK>>
+  canal: enum?
+  nivel_minimo: enum?
+  inicio: datetime
+  fim: datetime
+  ativa: boolean
+}
+entity usuarios {
+  id: integer <<PK>>
+  --
+  nome: string
+  email: string <<UK>>
+  senha_hash: string?
+  perfil: enum
+  unidade_id: integer? <<FK>>
+  criado_em: datetime
+  anonimizado_em: datetime?
+}
+entity consentimentos {
+  id: integer <<PK>>
+  --
+  usuario_id: integer <<FK>>
+  finalidade: enum
+  concedido: boolean
+  versao_termo: string
+  registrado_em: datetime
+}
+entity contas_fidelidade {
+  usuario_id: integer <<PK, FK>>
+  --
+  saldo: integer
+}
+entity logs_auditoria {
+  id: integer <<PK>>
+  --
+  usuario_id: integer? <<FK>>
+  acao: string
+  recurso: string
+  recurso_id: integer?
+  detalhes: json
+  request_id: string
+  criado_em: datetime
+}
+entity pedidos {
+  id: integer <<PK>>
+  --
+  unidade_id: integer <<FK>>
+  cliente_id: integer? <<FK>>
+  criado_por_id: integer <<FK, UK>>
+  promocao_id: integer? <<FK>>
+  canal_pedido: enum
+  status: enum
+  forma_pagamento: enum
+  subtotal_centavos: integer
+  desconto_promocao_centavos: integer
+  desconto_nivel_centavos: integer
+  desconto_pontos_centavos: integer
+  total_centavos: integer
+  pontos_usados: integer
+  chave_idempotencia: string? <<UK>>
+  hash_requisicao: string?
+  versao: integer
+  criado_em: datetime
+}
+entity historico_status {
+  id: integer <<PK>>
+  --
+  pedido_id: integer <<FK>>
+  status: enum
+  usuario_id: integer? <<FK>>
+  criado_em: datetime
+}
+entity itens_pedido {
+  id: integer <<PK>>
+  --
+  pedido_id: integer <<FK>>
+  produto_id: integer <<FK>>
+  nome_produto: string
+  quantidade: integer
+  preco_unitario_centavos: integer
+}
+entity movimentos_estoque {
+  id: integer <<PK>>
+  --
+  estoque_id: integer <<FK>>
+  tipo: enum
+  quantidade: integer
+  motivo: string
+  pedido_id: integer? <<FK>>
+  usuario_id: integer? <<FK>>
+  criado_em: datetime
+}
+entity movimentos_pontos {
+  id: integer <<PK>>
+  --
+  usuario_id: integer <<FK>>
+  pedido_id: integer <<FK>>
+  tipo: enum
+  pontos: integer
+  criado_em: datetime
+}
+entity pagamentos {
+  id: integer <<PK>>
+  --
+  pedido_id: integer <<FK>>
+  status: enum
+  forma: enum
+  valor_centavos: integer
+  transacao_id: string? <<UK>>
+  mensagem: string
+  retorno_gateway: json?
+  criado_em: datetime
+}
+produtos ||--o{ estoques
+unidades ||--o{ estoques
+produtos ||--o{ itens_cardapio
+unidades ||--o{ itens_cardapio
+unidades |o--o{ promocoes
+unidades |o--o{ usuarios
+usuarios ||--o{ consentimentos
+usuarios ||--o| contas_fidelidade
+usuarios |o--o{ logs_auditoria
+usuarios |o--o{ pedidos
+usuarios ||--o{ pedidos
+promocoes |o--o{ pedidos
+unidades ||--o{ pedidos
+pedidos ||--o{ historico_status
+usuarios |o--o{ historico_status
+pedidos ||--o{ itens_pedido
+produtos ||--o{ itens_pedido
+estoques ||--o{ movimentos_estoque
+pedidos |o--o{ movimentos_estoque
+usuarios |o--o{ movimentos_estoque
+pedidos ||--o{ movimentos_pontos
+contas_fidelidade ||--o{ movimentos_pontos
+pedidos ||--o{ pagamentos
+@enduml
