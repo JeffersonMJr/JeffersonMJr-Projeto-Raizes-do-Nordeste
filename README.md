@@ -4,7 +4,7 @@ Back-end da rede de lanchonetes Raízes do Nordeste. Atende pedidos feitos por A
 
 O fluxo principal, do início ao fim: **pedido → pagamento mock → preparo → entrega**.
 
-Repositório: <https://github.com/JeffersonMJr/Trabalho>
+Repositório: <https://github.com/JeffersonMJr/JeffersonMJr-Projeto-Raizes-do-Nordeste>
 
 ## Requisitos
 
